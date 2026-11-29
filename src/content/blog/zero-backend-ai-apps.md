@@ -5,6 +5,10 @@ excerpt: "An AI app with no server, no database, no accounts and no AI bill. The
 tags: ["ai", "architecture", "webmcp", "local-first", "open-source"]
 ---
 
+![Claude in the desktop app has written a Piwi path about stocks or ETFs and opened it in its built-in browser at the first scene](/images/piwi-claude-writes-a-path.webp)
+
+*Claude, in its desktop app, has just written a Piwi path about "Individual stocks or ETF?" and opened it in its built-in browser. Piwi has no server; Claude did the thinking.*
+
 I built an AI app with no server, no database, no accounts and no AI bill. It costs the same to run for ten people as for ten million. The trick is to stop thinking of the AI as something the app owns.
 
 The usual AI app looks like this. A frontend sends your text to a backend. The backend adds a system prompt, calls a model with the developer's API key, stores the conversation in a database and sends the answer back. Every message costs the developer money, every user needs an account, and every conversation sits on someone else's server.
@@ -28,7 +32,7 @@ A zero-backend AI app is static files on a CDN that use the user's own AI and ke
 
 The user brings two things: the data and the intelligence. The app brings the rest: the interface, the rules, the checks and the knowledge of its own domain.
 
-## Two names that already exist
+## The names that already exist
 
 No single word covers this yet, but it is the meeting of two ideas that already have names: **local-first** and **bring your own AI**.
 
@@ -55,11 +59,7 @@ It ships 24 ready-made paths that need no AI at all. The AI comes in when you wa
 | An agent in your browser | It finds the tools through WebMCP, or on `window.piwi`. | Whoever runs the agent |
 | A model on your device | Piwi downloads Qwen3.5 2B or Gemma 4 E2B once and runs it on your GPU with WebLLM. | Nobody: your own hardware |
 
-Here is the Claude route end to end. I type *"Individual stocks or ETF?"* on Piwi's own-question page and press **Claude**. The Claude desktop app opens with a message in the chat box that tells it to open Piwi, read the instructions, write a path and save it. I press send. Claude opens piwi.ai in its built-in browser, calls the tools through a page script, fixes what the checks flag, and leaves me on the first scene of a brand-new path: *"First of the month. Would you be fine not looking at what you own for a whole year?"*
-
-![Claude in the desktop app has written a Piwi path about stocks or ETFs and opened it in its built-in browser at the first scene](/images/piwi-claude-writes-a-path.webp)
-
-*Left: the message Piwi put in Claude's chat box. Right: Claude's built-in browser, on the first scene of the path it just wrote.*
+Here is the Claude route end to end. I type *"Individual stocks or ETF?"* on Piwi's own-question page and press **Claude**. The Claude desktop app opens with a message in the chat box that tells it to open Piwi, read the instructions, write a path and save it. I press send. Claude opens piwi.ai in its built-in browser, calls the tools through a page script, fixes what the checks flag, and leaves me on the first scene of a brand-new path: *"First of the month. Would you be fine not looking at what you own for a whole year?"* That is the screenshot at the top of this post: the message on the left, the new path on the right.
 
 The path is saved in that browser. No account was made, no key was pasted, and Piwi's server did nothing, because there isn't one.
 
@@ -98,7 +98,7 @@ If anything fails, the agent gets the whole list back, fixes it and sends the wh
 
 The AI can loop as often as it needs; only a path that passes all four checks reaches the user's browser.
 
-The simulation is the part I'd copy into any app like this. It turns "is this good?", which a model can argue about, into numbers it can't: *"Almost nobody reaches the road Stay: 6% of the walks, where an even share is 33%."* It uses a fixed random seed, so the same path always gets the same verdict, whichever model wrote it.
+The simulation is the part I'd copy into any app like this. It turns "is this good?", which a model can argue about, into numbers it can't. A failure reads, for example: *"Almost nobody reaches the road Stay: 6% of the walks, where an even share is 33%."* It uses a fixed random seed, so the same path always gets the same verdict, whichever model wrote it.
 
 ## What it costs you instead
 
